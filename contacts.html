@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Контакты - Технологии будущего</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-microchip"></i> TechFuture</a>
+            </div>
+            <nav class="flex-nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-camera"></i> Галерея</a></li>
+                    <li><a href="contacts.html" class="active"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contacts-main">
+        <h1 class="page-title"><i class="fas fa-address-card"></i> Контактная информация</h1>
+        <div class="contacts-flex">
+            
+    
+            <div class="info-card">
+                <div class="card-avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h2>Алексей Семерич</h2>           
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:alex.semerich@techfuture.ru">aleksejsmeric4@gmail.com</a>
+                    </div>
+                    <div class="detail-item">
+                        <span>Москва, Россия</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Специализация: Веб-технологии, ИИ, UI/UX</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <h3></i> Социальные сети</h3>
+                    <div class="social-flex">
+                        <a href="https://web.telegram.org/" class="social-item telegram">Telegram</a>
+                        <a href="https://github.com/" class="social-item github"> GitHub</a>
+                        <a href="https://vk.com/" class="social-item vk"> ВКонтакте</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2></i> Написать сообщение</h2>
+                <p class="form-subtitle">Заполните форму, и я свяжусь с вами в ближайшее время</p>
+                
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">
+                           Ваше имя
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="text" id="name" name="name" class="form-input" 
+                               placeholder="Иван Иванов" required>
+                        <span class="field-hint">Введите ваше полное имя</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">
+                            Email
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="email" id="email" name="email" class="form-input" 
+                               placeholder="ivan@example.com" required>
+                        <span class="field-hint">Укажите действующий email</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">
+                           Тема сообщения
+                        </label>
+                        <select id="subject" name="subject" class="form-input">
+                            <option value="question">Вопрос по технологиям</option>
+                            <option value="cooperation">Сотрудничество</option>
+                            <option value="feedback">Отзыв о сайте</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">
+                             Сообщение
+                            <span class="required-star">*</span>
+                        </label>
+                        <textarea id="message" name="message" class="form-input" 
+                                  rows="5" placeholder="Опишите ваш вопрос или предложение..."
+                                  required></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            Я согласен на обработку персональных данных
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="extra-flex">
+            <div class="work-hours">
+                <h3>График работы</h3>
+                <ul class="schedule-list">
+                    <li><span>Понедельник - Пятница:</span><span>10:00 - 19:00</span></li>
+                    <li><span>Суббота:</span><span>11:00 - 16:00</span></li>
+                    <li><span>Воскресенье:</span><span>Выходной</span></li>
+                </ul>
+                <div class="response-time">
+                    Время ответа: до 24 часов
+                </div>
+            </div> 
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-flex">
+            <p>© Алексей Семерич, студент 1 курса, 2026 г.</p>
+            <p>Учебный проект по основам HTML, CSS и JavaScript</p>
+        </div>
+    </footer>
+
+    <div id="notificationModal" class="modal-notify">
+        <div class="modal-notify-content">
+            <h3>Сообщение отправлено!</h3>
+            <p>Спасибо за обращение. Я свяжусь с вами в ближайшее время.</p>
+            <button onclick="closeNotificationModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const modal = document.getElementById('notificationModal');
+        
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                modal.style.display = 'flex';
+                form.reset();
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 3000);
+            });
+        }
+        
+        function closeNotificationModal() {
+            modal.style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>

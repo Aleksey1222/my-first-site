@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея - Технологии будущего</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="gallery-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-microchip"></i> TechFuture</a>
+            </div>
+            <nav class="flex-nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="gallery.html" class="active"><i class="fas fa-camera"></i> Галерея</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="header-title">
+            <h1><i class="fas fa-microchip"></i> Галерея технологий</h1>
+            <p class="subtitle">Современные инновации и футуристические концепции</p>
+        </div>
+    </header>
+
+    <main class="gallery-container">
+        <div class="controls-panel">
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    Изображений: <span id="image-counter">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    Всего лайков: <span id="total-likes">0</span>
+                </div>
+            </div>
+            
+            <div class="view-controls">
+                <button id="grid-view" class="view-btn active">
+                    <i class="fas fa-th"></i> Сетка
+                </button>
+                <button id="list-view" class="view-btn">
+                    <i class="fas fa-list"></i> Список
+                </button>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <h3><i class="fas fa-filter"></i> Фильтры:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="ai">ИИ и Роботы</button>
+                <button class="filter-btn" data-filter="gadgets">Гаджеты</button>
+                <button class="filter-btn" data-filter="future">Футуризм</button>
+            </div>
+        </div>
+        
+        <div class="gallery-grid" id="image-gallery">
+            
+            <article class="image-card" data-category="ai">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\ai-brain.jpg.jpg" 
+                         alt="Искусственный интеллект и нейросети"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="1">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Искусственный интеллект</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Нейросети и глубокое обучение меняют наш мир. ИИ уже умеет создавать искусство, писать код и диагностировать болезни.</p>
+                    <div class="image-tags">
+                        <span class="tag">ИИ</span>
+                        <span class="tag">нейросети</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="image-card" data-category="ai">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\robot.jpg.avif" 
+                         alt="Робот будущего"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Робототехника</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Современные роботы становятся частью нашей реальности. Они уже ходят, бегают и выполняют сложные задачи.</p>
+                    <div class="image-tags">
+                        <span class="tag">роботы</span>
+                        <span class="tag">автоматизация</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="image-card" data-category="future">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\quantum.jpg.jpg" 
+                         alt="Квантовый компьютер"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="3">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Квантовые вычисления</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Квантовые компьютеры решают задачи, недоступные обычным машинам. Будущее уже наступает!</p>
+                    <div class="image-tags">
+                        <span class="tag">кванты</span>
+                        <span class="tag">суперкомпьютеры</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="image-card" data-category="gadgets">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\vr-glasses.jpg.avif" 
+                         alt="VR очки виртуальной реальности"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="4">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">VR и AR технологии</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Метавселенные и дополненная реальность уже меняют обучение, медицину и развлечения.</p>
+                    <div class="image-tags">
+                        <span class="tag">VR</span>
+                        <span class="tag">AR</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="image-card" data-category="future">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\biotech.jpg.jpg" 
+                         alt="Биотехнологии и ДНК"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="5">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Биотехнологии</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Редактирование генома CRISPR открывает путь к лечению неизлечимых болезней.</p>
+                    <div class="image-tags">
+                        <span class="tag">генетика</span>
+                        <span class="tag">биотех</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="image-card" data-category="future">
+                <div class="card-image">
+                    <img src="C:\Users\User\Desktop\Новая папка (5)\images\space.jpg.avif" 
+                         alt="Космическая ракета SpaceX"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="6">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn" onclick="openModal(this)">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Космические технологии</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 2024 год</p>
+                    <p class="image-description">Человечество возвращается на Луну и готовится к полёту на Марс. Космос ближе, чем кажется!</p>
+                    <div class="image-tags">
+                        <span class="tag">космос</span>
+                        <span class="tag">ракеты</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <aside class="gallery-info">
+            <h3><i class="fas fa-lightbulb"></i> Интересный факт</h3>
+            <p>Первый в мире программируемый компьютер — Z3, созданный Конрадом Цузе в 1941 году. Он весил 1000 кг и работал на телефонных реле!</p>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-flex">
+            <p>© Алексей Семерич, студент 1 курса, 2026 г.</p>
+            <p class="js-status">✅ JavaScript активен | Галерея работает</p>
+        </div>
+    </footer>
+
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
